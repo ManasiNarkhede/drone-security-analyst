@@ -1,0 +1,13 @@
+{
+  "title": "Real drone footage only",
+  "date": "2026-12-17",
+  "frames": [
+    {"clip": "uav_000018", "at": "08:30", "zone": "parking lot", "altitude": 15, "battery": 96},
+    {"clip": "uav_000020", "at": "10:15", "zone": "parking lot", "altitude": 10, "battery": 92},
+    {"clip": "uav_000006", "at": "13:05", "zone": "parking lot", "altitude": 10, "battery": 94},
+    {"clip": "uav_000022", "at": "15:20", "zone": "parking lot", "altitude": 15, "battery": 90},
+    {"clip": "uav_000014", "at": "17:10", "zone": "parking lot", "altitude": 10, "battery": 93},
+    {"clip": "uav_000008", "at": "17:40", "zone": "parking lot", "altitude": 20, "battery": 88}
+  ],
+  "expected_alerts": [[27, "person_down"], [50, "violence"]]
+}

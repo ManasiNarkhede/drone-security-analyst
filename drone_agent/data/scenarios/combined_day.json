@@ -1,0 +1,22 @@
+{
+  "title": "Real footage in a simulated day",
+  "date": "2026-12-18",
+  "frames": [
+    ["07:55", "main gate", 40, 96, "Blue Ford F150 entering through the main gate."],
+    ["08:05", "garage", 35, 93, "Blue Ford F150 parked outside the garage."],
+    {"clip": "uav_000027", "at": "12:30", "zone": "parking lot", "altitude": 12, "battery": 91},
+    ["12:40", "main gate", 40, 88, "Blue Ford F150 leaving through the main gate."],
+    ["16:30", "loading dock", 35, 95, "White delivery van parked at the loading dock. A courier unloading boxes."],
+    {"clip": "uav_000040", "at": "19:40", "zone": "parking lot", "altitude": 8, "battery": 84},
+    ["19:44", "main gate", 40, 80, "Silver Audi car leaving through the main gate at speed."],
+    ["23:58", "main gate", 40, 90, "Person in a dark hoodie standing near the main gate."],
+    ["00:01", "main gate", 30, 88, "Person in a dark hoodie still standing near the main gate, looking at the lock."]
+  ],
+  "expected_alerts": [
+    [21, "perimeter_breach"],
+    [22, "violence"],
+    [28, "incident_vehicle"],
+    [29, "after_hours_person"],
+    [30, "loitering"]
+  ]
+}

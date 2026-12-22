@@ -1,0 +1,4102 @@
+{
+ "uav_000004": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 5
+    },
+    "description": "A white hatchback car is parked in a green-lined bay next to a black sedan and a silver coupe. No people are visible.",
+    "people": 0,
+    "vehicles": 18,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 6
+    },
+    "description": "The white hatchback remains parked next to the black sedan and silver coupe. The car park is quiet with no people visible.",
+    "people": 0,
+    "vehicles": 18,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The drone shifts slightly to the left, showing more parked cars including a dark grey wagon and a blue hatchback. The white hatchback is still parked.",
+    "people": 0,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The white hatchback begins reversing out of its parking space, with the driver waving a hand out of the open window.",
+    "people": 1,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "action": "leaving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark sleeve",
+      "action": "leaving"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The drone pans right as the white hatchback drives forward through the aisle toward the bottom of the frame.",
+    "people": 1,
+    "vehicles": 22,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark sleeve",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 9
+    },
+    "description": "The white hatchback continues driving away toward the bottom edge of the frame.",
+    "people": 1,
+    "vehicles": 22,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark sleeve",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 6
+    },
+    "description": "The drone pans left over the parking aisle, showing only parked vehicles including a dark grey wagon and a black convertible on the left.",
+    "people": 0,
+    "vehicles": 16,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The drone continues panning left, showing parked cars on both sides of the empty driving lane.",
+    "people": 0,
+    "vehicles": 14,
+    "bicycles": 0,
+    "detections": []
+   }
+  ]
+ },
+ "uav_000006": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 6
+    },
+    "description": "A person in a white jacket and blue jeans with a yellow bag walks across the car park past parked black and silver sedans.",
+    "people": 1,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The person in a white jacket and blue jeans with a yellow bag continues walking in the same spot as the drone remains steady.",
+    "people": 1,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 6
+    },
+    "description": "The person in a white jacket and blue jeans with a yellow bag walks further into the open lane of the car park.",
+    "people": 1,
+    "vehicles": 18,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The person in a white jacket and blue jeans with a yellow bag is down on the ground on her hands and knees in the middle of the car park.",
+    "people": 1,
+    "vehicles": 17,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 5
+    },
+    "description": "The person in a white jacket and blue jeans with a yellow bag sits on the asphalt, raising a hand toward her face.",
+    "people": 1,
+    "vehicles": 17,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 5
+    },
+    "description": "The person in a white jacket and blue jeans with a yellow bag remains sitting on the ground in the open lane.",
+    "people": 1,
+    "vehicles": 16,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The person in a white jacket and blue jeans sits on the ground and searches through her yellow bag.",
+    "people": 1,
+    "vehicles": 15,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 6
+    },
+    "description": "The person in a white jacket and blue jeans continues sitting on the asphalt looking into her yellow bag as the drone moves closer.",
+    "people": 1,
+    "vehicles": 15,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The person in a white jacket and blue jeans remains seated on the ground with the yellow bag in her lap.",
+    "people": 1,
+    "vehicles": 14,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 5
+    },
+    "description": "The person in a white jacket and blue jeans sits on the ground with the yellow bag, holding a phone to her ear.",
+    "people": 1,
+    "vehicles": 14,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white jacket, blue jeans, yellow bag",
+      "action": "lying"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000008": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "Two people stand talking near the bottom right of the car park while another person in a white shirt walks along the upper right edge near a white car. All vehicles are parked.",
+    "people": 3,
+    "vehicles": 22,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and beige shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark jeans",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The same two people remain standing near the bottom right while the person in the white shirt is still visible along the upper right edge. All vehicles remain parked.",
+    "people": 3,
+    "vehicles": 22,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and beige shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark jeans",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 16
+    },
+    "description": "The drone turns to show a group of three people walking together across the bottom left of the car park past parked cars and a yellow motorcycle.",
+    "people": 3,
+    "vehicles": 16,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 2,
+     "vehicles": 4
+    },
+    "description": "The drone views the edge of the car park with white storage containers, a parked yellow motorcycle, a parked white van, and several parked cars. No people are visible.",
+    "people": 0,
+    "vehicles": 10,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 5,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "A person in a white shirt and dark pants walks past a parked red and silver car on the left, while another person stands near parked cars in the upper center and three people walk in the distance near the building.",
+    "people": 5,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and beige shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 6,
+     "bicycles": 0,
+     "vehicles": 23
+    },
+    "description": "The group of three people walks on the left, the person in a white shirt and dark pants walks past a parked red car in the center, and the pair of people walks across the upper center of the lot.",
+    "people": 6,
+    "vehicles": 23,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and beige shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark jeans",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 11
+    },
+    "description": "The group of three people walks together across the lower center of the car park near parked dark and grey vehicles.",
+    "people": 3,
+    "vehicles": 15,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 1,
+     "vehicles": 9
+    },
+    "description": "The drone looks toward the containers and parked cars, with three small figures walking in the far upper left near the building entrance.",
+    "people": 3,
+    "vehicles": 16,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 6,
+     "bicycles": 0,
+     "vehicles": 24
+    },
+    "description": "In a wide view of the car park, the group of three walks near the center-left, the person in a white shirt and dark pants walks in the center-right, and the pair walks near the top center.",
+    "people": 6,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and beige shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark jeans",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000012": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 23
+    },
+    "description": "A person in a beige hat, light top, and beige pants bends over in an empty parking space next to a parked silver wagon to handle a small object on the ground.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The person in a beige hat, light top, and beige pants remains bent over next to the parked silver wagon.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The person in a beige hat, light top, and beige pants stands upright beside the parked silver wagon while holding a small box.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 26
+    },
+    "description": "The person in a beige hat, light top, and beige pants walks along the side of the parked silver wagon toward the driving lane.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 27
+    },
+    "description": "The person in a beige hat, light top, and beige pants walks across the empty parking spaces away from the silver wagon.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The person in a beige hat, light top, and beige pants continues walking across the open car park toward the left.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The person in a beige hat, light top, and beige pants walks further left across the driving lane away from the parked cars.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 20
+    },
+    "description": "The person in a beige hat, light top, and beige pants walks near the far left edge of the frame beside the white arrow marking.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "beige hat, light top, beige pants",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000014": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 35
+    },
+    "description": "A person in a white shirt and black pants walks toward a parked black car on the right side of the car park. All other vehicles are parked.",
+    "people": 1,
+    "vehicles": 40,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 33
+    },
+    "description": "The person in a white shirt and black pants continues walking near the parked black car. All other vehicles remain parked.",
+    "people": 1,
+    "vehicles": 40,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 33
+    },
+    "description": "The person in a white shirt and black pants stands near the front of the black car while a second person in a dark shirt and blue jeans enters from the bottom right edge of the frame.",
+    "people": 2,
+    "vehicles": 40,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 29
+    },
+    "description": "The person in a dark shirt and blue jeans walks toward the black car where the person in a white shirt and black pants is standing beside the passenger side.",
+    "people": 2,
+    "vehicles": 40,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 1,
+     "vehicles": 30
+    },
+    "description": "The person in a dark shirt and blue jeans approaches the front of the black car as the person in a white shirt and black pants stands next to it.",
+    "people": 2,
+    "vehicles": 40,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 22
+    },
+    "description": "The drone pans right as the person in a dark shirt and blue jeans and the person in a white shirt and black pants engage in a physical struggle between the black car and the silver car behind it.",
+    "people": 2,
+    "vehicles": 35,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "fighting"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "fighting"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 20
+    },
+    "description": "The two people continue struggling closely together beside the black car.",
+    "people": 2,
+    "vehicles": 35,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "fighting"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "fighting"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 22
+    },
+    "description": "The drone moves closer as the person in a dark shirt and blue jeans bends down holding a light-colored bag while the person in a white shirt and black pants stands right beside them reaching for it.",
+    "people": 2,
+    "vehicles": 30,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "fighting"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "fighting"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 22
+    },
+    "description": "The person in a white shirt and black pants, holding the light-colored bag, and the person in a dark shirt and blue jeans walk together near the silver and black parked cars.",
+    "people": 2,
+    "vehicles": 30,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt, blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000016": {
+  "model": "gemini-4-hydrogen",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 8
+    },
+    "description": "A person in a yellow t-shirt and dark pants walks across the car park toward two people standing near a parked black station wagon.",
+    "people": 3,
+    "vehicles": 9,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 7
+    },
+    "description": "The person in the yellow t-shirt continues walking across the car park toward the two people standing near the black station wagon.",
+    "people": 3,
+    "vehicles": 9,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 9
+    },
+    "description": "The person in the yellow t-shirt approaches the two people standing near the black station wagon as the drone moves closer.",
+    "people": 3,
+    "vehicles": 10,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 6
+    },
+    "description": "The person in the yellow t-shirt walks up to the two people standing near the black station wagon.",
+    "people": 3,
+    "vehicles": 8,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The three people stand together in a small group in the car park.",
+    "people": 3,
+    "vehicles": 4,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The three people stand together in the car park, with the person in the yellow t-shirt facing away from the other two.",
+    "people": 3,
+    "vehicles": 4,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 3
+    },
+    "description": "The three people stand in a circle talking in the car park.",
+    "people": 3,
+    "vehicles": 4,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "The person in the yellow t-shirt bends down while the other two people stand watching.",
+    "people": 3,
+    "vehicles": 5,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "All three people crouch down together on the asphalt in a small circle.",
+    "people": 3,
+    "vehicles": 5,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 3
+    },
+    "description": "The three people remain crouching together in a circle on the car park ground.",
+    "people": 3,
+    "vehicles": 4,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt, green shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000018": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 20
+    },
+    "description": "A white Audi hatchback is positioned in the driving lane of a busy car park, preparing to turn into a parking space. Many other cars are parked in marked bays around the lot.",
+    "people": 1,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 22
+    },
+    "description": "The white Audi hatchback remains in the driving lane, slowly beginning to turn toward an empty parking bay beside a yellow Smart car.",
+    "people": 1,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The white Audi hatchback edges forward and starts angling right toward the empty parking space next to the yellow car.",
+    "people": 1,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 19
+    },
+    "description": "The white Audi hatchback turns right into the empty parking space. A person in a white top enters the bottom right corner of the frame.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The white Audi hatchback pulls further into the parking bay. A woman in a white top and green pants walks left across the lower part of the car park.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The white Audi hatchback continues pulling into the parking space next to the yellow car. The woman in a white top and green pants keeps walking left across the aisle.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The white Audi hatchback is nearly parked in the bay. The woman in a white top and green pants walks toward the left side of the frame.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The white Audi hatchback finishes pulling into the parking space. The woman in a white top and green pants approaches the left edge of the frame.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The white Audi hatchback is parked in the bay. The woman in a white top and green pants is nearly off-screen on the left, while a person in dark clothing walks near a red car in the upper right.",
+    "people": 3,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and green pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 20
+    },
+    "description": "The white Audi hatchback sits parked. The person in dark clothing walks between parked cars in the upper right, and a silver station wagon drives left along the top row.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 19
+    },
+    "description": "The driver's door of the white Audi opens as a woman in a red dress starts to exit. In the upper right, the person in dark clothing walks toward a silver Audi wagon while the other silver station wagon continues left at the top.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red dress",
+      "action": "leaving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000011.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The woman in a red dress stands beside the white Audi hatchback closing the door. The person in dark clothing walks past the back of the silver Audi wagon, and the silver station wagon moves along the top left.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "white",
+      "make_model": "Audi",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red dress",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000012.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The woman in a red dress walks away from the white Audi hatchback toward the front of the yellow Smart car. The person in dark clothing stands between a black sedan and a silver wagon, while the moving silver station wagon nears the blue car at the top left.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red dress",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothing",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000020": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 11
+    },
+    "description": "A person in a green shirt and grey jeans stands leaning over the open hood of a parked silver Peugeot car in a car park.",
+    "people": 1,
+    "vehicles": 21,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 10
+    },
+    "description": "The person in a green shirt and grey jeans remains leaning over the open engine bay of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 21,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 9
+    },
+    "description": "The drone pulls back slightly as the person in a green shirt and grey jeans continues working under the open hood of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 23,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 11
+    },
+    "description": "The person in a green shirt and grey jeans stands beside the front of the silver Peugeot, leaning into the open engine compartment.",
+    "people": 1,
+    "vehicles": 23,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 15
+    },
+    "description": "The person in a green shirt and grey jeans continues inspecting the engine under the open hood of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 16
+    },
+    "description": "From a higher angle, the person in a green shirt and grey jeans remains bent over the open hood of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 27,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The drone hovers above as the person in a green shirt and grey jeans continues leaning into the silver Peugeot's open engine bay.",
+    "people": 1,
+    "vehicles": 27,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The drone rotates to the left while the person in a green shirt and grey jeans continues working under the open hood of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "plate": "VD-326 321",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "From a side angle, the person in a green shirt and grey jeans stands at the front corner of the silver Peugeot, leaning over the open engine bay.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The drone continues orbiting to the side as the person in a green shirt and grey jeans remains bent over the open hood of the silver Peugeot.",
+    "people": 1,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "green shirt, grey jeans",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Peugeot",
+      "action": "parked"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000022": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "A person wearing a white shirt and dark pants stands in the open aisle on the right side of the car park holding white papers. Numerous parked cars of various colours fill the lot.",
+    "people": 1,
+    "vehicles": 30,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 26
+    },
+    "description": "The person in a white shirt and dark pants remains standing on the right side of the aisle holding white papers. No vehicles are moving.",
+    "people": 1,
+    "vehicles": 30,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The person in a white shirt and dark pants takes a step while standing on the right side of the car park aisle and holding white papers.",
+    "people": 1,
+    "vehicles": 30,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 21
+    },
+    "description": "A cyclist in a grey shirt, light pants, and a blue helmet rides a bicycle across the bottom of the frame near the person in a white shirt and dark pants holding papers.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 23
+    },
+    "description": "The cyclist in a grey shirt and blue helmet rides to the right while the person in a white shirt and dark pants drops the white papers on the ground and starts running after them.",
+    "people": 2,
+    "vehicles": 28,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 4,
+     "vehicles": 21
+    },
+    "description": "As the drone pans right, the cyclist rides north along the aisle between parked cars and the person in a white shirt and dark pants runs behind them, leaving the dropped papers on the asphalt.",
+    "people": 2,
+    "vehicles": 25,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 4,
+     "vehicles": 20
+    },
+    "description": "The cyclist continues riding up the aisle past a row of parked cars, including a red car, with the person in a white shirt and dark pants chasing on foot.",
+    "people": 2,
+    "vehicles": 24,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 2,
+     "vehicles": 27
+    },
+    "description": "The drone pans further right as the cyclist reaches the top edge of the parking aisle and the person in a white shirt and dark pants runs along the parked cars on the right.",
+    "people": 2,
+    "vehicles": 25,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 28
+    },
+    "description": "The cyclist rides along the upper road away from the car park while the person in a white shirt and dark pants runs toward the red car at the end of the right parking row.",
+    "people": 2,
+    "vehicles": 26,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 3,
+     "vehicles": 12
+    },
+    "description": "The person in a white shirt and dark pants moves past the parked red car toward the upper road, where the cyclist is faintly visible riding away.",
+    "people": 2,
+    "vehicles": 18,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 4,
+     "vehicles": 7
+    },
+    "description": "The person in a white shirt and dark pants stands or moves behind the parked red car near the road while the cyclist rides along the top edge of the frame.",
+    "people": 2,
+    "vehicles": 17,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt and dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt, light pants and blue helmet",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "bicycle",
+      "color": "white",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000024": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 6,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "Two men, one in a dark shirt and jeans and the other in a light green shirt and grey shorts, walk together across the middle of the car park. On the left, three people in a pink top and beige pants, a dark shirt and blue jeans, and a white top and black pants walk along the lane, while a person in a white shirt stands near the grass edge in the back.",
+    "people": 6,
+    "vehicles": 24,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 6,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The two men in a dark shirt and jeans and a light green shirt and grey shorts continue walking across the center of the car park. The group of three people on the left continues walking along the painted lane, and a person in a white shirt stands near the grass edge in the distance.",
+    "people": 6,
+    "vehicles": 24,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 28
+    },
+    "description": "The drone pans to the left, showing the three pedestrians in a pink top and beige pants, a dark shirt and blue jeans, and a white top and black pants walking along the lane. A person in a white shirt is visible near the grass edge at the top left.",
+    "people": 4,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 13
+    },
+    "description": "The drone continues turning to show the three pedestrians walking past a parked black hatchback on the left side of the car park. A person in a white shirt walks along the grassy bank near the back right.",
+    "people": 4,
+    "vehicles": 15,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 12
+    },
+    "description": "The three pedestrians walk toward the bottom of the frame along the central driving lane. Further left, a person in a white top and dark pants walks between the rows of parked cars.",
+    "people": 4,
+    "vehicles": 17,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and dark pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 22
+    },
+    "description": "The drone faces the opposite side of the car park, where the two men in a dark shirt and jeans and a light green shirt and grey shorts walk together across the upper middle lane toward the parked cars.",
+    "people": 2,
+    "vehicles": 21,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 1,
+     "vehicles": 24
+    },
+    "description": "The two men walk along the right side of the car park, while a person in a white shirt stands near a parked light blue car near the top. In the top left, a person rides a bicycle past the building.",
+    "people": 4,
+    "vehicles": 26,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothes",
+      "action": "moving"
+     },
+     {
+      "category": "object",
+      "type": "bicycle",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 1,
+     "vehicles": 24
+    },
+    "description": "The two men continue walking on the right side of the car park, and the person in a white shirt remains near the light blue car at the top. The cyclist continues riding along the far left near the building.",
+    "people": 4,
+    "vehicles": 26,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothes",
+      "action": "moving"
+     },
+     {
+      "category": "object",
+      "type": "bicycle",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 16
+    },
+    "description": "The drone looks down at the parked cars near the building, where a person rides a bicycle along the street on the far right.",
+    "people": 1,
+    "vehicles": 17,
+    "bicycles": 1,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark clothes",
+      "action": "moving"
+     },
+     {
+      "category": "object",
+      "type": "bicycle",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 12
+    },
+    "description": "The three pedestrians walk toward the bottom left of the car park. Near the grass edge on the top right, a person in a white shirt stands between a grey car and a dark grey hatchback.",
+    "people": 4,
+    "vehicles": 16,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 4,
+     "bicycles": 0,
+     "vehicles": 13
+    },
+    "description": "The three pedestrians continue walking at the bottom left of the frame, while a person in a white top and dark pants walks along the row of parked cars on the left side.",
+    "people": 4,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "pink top and beige pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and blue jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and black pants",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and dark pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000011.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 1,
+     "vehicles": 19
+    },
+    "description": "The drone turns back to the opposite side, showing the two men walking together on the upper left side of the car park. A person in a white top and dark pants is partially visible at the far right edge.",
+    "people": 3,
+    "vehicles": 24,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white top and dark pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000012.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 1,
+     "vehicles": 15
+    },
+    "description": "The two men walk across the center of the car park toward the parked red and silver cars. A person in a white shirt stands near the parked light blue car near the building on the top left.",
+    "people": 3,
+    "vehicles": 21,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark shirt and jeans",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light green shirt and grey shorts",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "white shirt",
+      "action": "standing"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000026": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 26
+    },
+    "description": "A person in a dark jacket and jeans walks across the car park aisle toward a parked black convertible.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 26
+    },
+    "description": "The person in a dark jacket and jeans continues walking across the aisle toward the parked black convertible.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The person in a dark jacket and jeans walks closer to the row of parked cars, passing in front of a black hatchback.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 24
+    },
+    "description": "The person in a dark jacket and jeans stands near the front driver's side of the parked black convertible.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The person in a dark jacket and jeans stands beside the driver's door of the parked black convertible.",
+    "people": 1,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 19
+    },
+    "description": "The person removes his dark jacket, wearing a light blue shirt, while standing beside the black convertible.",
+    "people": 1,
+    "vehicles": 24,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The person in the light blue shirt stands beside the black convertible handling his jacket.",
+    "people": 1,
+    "vehicles": 23,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The person in the light blue shirt opens the driver's door of the parked black convertible.",
+    "people": 1,
+    "vehicles": 22,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "entering"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 16
+    },
+    "description": "The person in the light blue shirt gets into the driver's seat of the black convertible.",
+    "people": 1,
+    "vehicles": 21,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "entering"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 14
+    },
+    "description": "The person in the light blue shirt is seated inside the black convertible with the door still open.",
+    "people": 1,
+    "vehicles": 20,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket",
+      "action": "entering"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 14
+    },
+    "description": "The person in the light blue shirt is inside the black convertible with the driver's door closed.",
+    "people": 1,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000011.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 14
+    },
+    "description": "The person in the light blue shirt remains seated inside the parked black convertible.",
+    "people": 1,
+    "vehicles": 18,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light blue shirt and dark jacket"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000027": {
+  "model": "gemini-4-hydrogen",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 14
+    },
+    "description": "All vehicles are parked in the car park with no people or moving vehicles visible.",
+    "people": 0,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 14
+    },
+    "description": "The car park remains static with all vehicles parked.",
+    "people": 0,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 15
+    },
+    "description": "All vehicles remain parked as the drone hovers over the car park.",
+    "people": 0,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 16
+    },
+    "description": "The scene is unchanged with all vehicles parked.",
+    "people": 0,
+    "vehicles": 19,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The drone pans slightly left, showing more parked cars on the left side while the silver sedan on the upper right has left.",
+    "people": 0,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 24
+    },
+    "description": "All visible vehicles in the car park are parked.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The car park remains quiet with all vehicles parked.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "All vehicles remain stationary in their parking spaces.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 23
+    },
+    "description": "No movement is visible as all cars remain parked.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "All vehicles in the car park are still parked.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 20
+    },
+    "description": "A black convertible car pulls out of its parking space into the lane.",
+    "people": 0,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000011.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 25
+    },
+    "description": "The black convertible car drives down the lane toward the bottom of the frame.",
+    "people": 0,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000028": {
+  "model": "gemini-helium",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 2,
+     "bicycles": 0,
+     "vehicles": 22
+    },
+    "description": "A black SUV is reversing into a parking space in the middle of the car park while a yellow DHL delivery van sits parked on the right. A woman in a light top and light trousers walks south along the right side of the lot, and several other pedestrians are walking near the top right.",
+    "people": 6,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "van",
+      "color": "yellow",
+      "make_model": "delivery",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark top and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The black SUV continues reversing in the aisle toward an empty parking spot next to a maroon car. The yellow DHL van remains parked on the right as the woman in a light top and the other pedestrians continue walking.",
+    "people": 6,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark top and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 3,
+     "bicycles": 0,
+     "vehicles": 21
+    },
+    "description": "The black SUV straightens out and backs into the parking space between the maroon car and the light grey car. The woman in a light top walks further south along the right side, and the other pedestrians walk near the top right.",
+    "people": 6,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "grey shirt and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark top and dark trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 22
+    },
+    "description": "The black SUV finishes backing into the parking space at the bottom center of the frame. The woman in a light top continues walking along the right edge near the parked yellow DHL van.",
+    "people": 5,
+    "vehicles": 28,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 19
+    },
+    "description": "The drone tilts down to show the black SUV now parked between the maroon car and the beige car. The woman in a light top continues walking south on the right side.",
+    "people": 2,
+    "vehicles": 25,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "The driver's door of the parked black SUV opens. The woman in a light top walks further south along the right side of the car park.",
+    "people": 2,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 18
+    },
+    "description": "A person in a dark jacket and white shirt begins stepping out of the black SUV on the driver's side. The woman in a light top is exiting the right edge of the frame, and a person in red stands near the yellow DHL van.",
+    "people": 3,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "leaving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "light top and light trousers",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 17
+    },
+    "description": "The person in a dark jacket and white shirt stands beside the open door of the black SUV. Another person is visible near the yellow DHL van at the top right.",
+    "people": 2,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 7,
+     "bicycles": 0,
+     "vehicles": 10
+    },
+    "description": "The person in a dark jacket and white shirt leans into the open door of the black SUV.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 16
+    },
+    "description": "The person in a dark jacket and white shirt stands next to the black SUV holding a dark bag as the door is closed.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 15
+    },
+    "description": "The person in a dark jacket and white shirt remains standing beside the black SUV, near the metal barrier separating it from the beige car.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000011.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 15
+    },
+    "description": "The person in a dark jacket and white shirt stands close to the side of the black SUV, checking the door before turning away.",
+    "people": 1,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "standing"
+     }
+    ]
+   },
+   {
+    "image": "000012.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 15
+    },
+    "description": "The person in a dark jacket and white shirt walks away from the black SUV toward the top right. A person in red stands next to the yellow DHL van at the top right corner.",
+    "people": 2,
+    "vehicles": 26,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "black",
+      "action": "parked"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "dark jacket and white shirt",
+      "action": "moving"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "red shirt",
+      "action": "standing"
+     }
+    ]
+   }
+  ]
+ },
+ "uav_000040": {
+  "model": "gemini-4-hydrogen",
+  "frames": [
+   {
+    "image": "000000.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 11
+    },
+    "description": "A quiet car park with several parked vehicles, including a silver station wagon in the center.",
+    "people": 0,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000003.jpg",
+    "labels": {
+     "people": 0,
+     "bicycles": 0,
+     "vehicles": 10
+    },
+    "description": "The car park remains empty of people, with all vehicles still parked.",
+    "people": 0,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": []
+   },
+   {
+    "image": "000004.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 4
+    },
+    "description": "A person in a yellow t-shirt and dark pants enters from the bottom left, moving toward the silver station wagon.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000005.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 10
+    },
+    "description": "The person in the yellow t-shirt and dark pants runs up to the driver's side of the silver station wagon.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000006.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 8
+    },
+    "description": "The person in the yellow t-shirt and dark pants opens the driver's door of the silver station wagon and leans inside.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "forcing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000007.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 1,
+     "vehicles": 8
+    },
+    "description": "The person in the yellow t-shirt and dark pants struggles with a person in a plaid shirt and plaid shorts, pulling them out of the silver station wagon.",
+    "people": 2,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "fighting"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "fighting"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000008.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 8
+    },
+    "description": "The person in the plaid shirt and plaid shorts stands on the left while the person in the yellow t-shirt and dark pants gets into the driver's seat of the silver station wagon.",
+    "people": 2,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     },
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "yellow t-shirt, dark pants",
+      "action": "entering"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "parked"
+     }
+    ]
+   },
+   {
+    "image": "000009.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 8
+    },
+    "description": "The silver station wagon begins to drive away while the person in the plaid shirt and plaid shorts stands watching on the left.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000010.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 8
+    },
+    "description": "The person in the plaid shirt and plaid shorts runs after the silver station wagon as it drives away.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000001.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 5
+    },
+    "description": "The silver station wagon continues driving away into the car park while the person in the plaid shirt and plaid shorts stands watching.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "standing"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "action": "moving"
+     }
+    ]
+   },
+   {
+    "image": "000002.jpg",
+    "labels": {
+     "people": 1,
+     "bicycles": 0,
+     "vehicles": 7
+    },
+    "description": "The silver station wagon drives further away in the background as the person in the plaid shirt and plaid shorts walks back toward the foreground.",
+    "people": 1,
+    "vehicles": 11,
+    "bicycles": 0,
+    "detections": [
+     {
+      "category": "person",
+      "type": "person",
+      "descriptor": "plaid shirt, plaid shorts",
+      "action": "moving"
+     },
+     {
+      "category": "vehicle",
+      "type": "car",
+      "color": "silver",
+      "make_model": "Audi",
+      "plate": "VD 373993",
+      "action": "moving"
+     }
+    ]
+   }
+  ]
+ }
+}

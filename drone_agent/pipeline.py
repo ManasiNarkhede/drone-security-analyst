@@ -10,7 +10,7 @@ from .rules import RuleEngine
 from .simulator import load_site, make_frame, next_time, scenario_frames
 from .store import Store
 
-PHRASES = {"present": "spotted", "lying": "lying on the ground", "forcing": "forcing entry"}
+PHRASES = {"present": "spotted", "prowling": "behaving suspiciously", "lying": "lying on the ground", "forcing": "forcing entry"}
 
 
 class Run:
@@ -69,6 +69,7 @@ class Run:
             "frame": {"frame_id": frame.frame_id, "ts": t.ts.isoformat(), "zone": t.zone,
                       "x": t.x, "y": t.y, "altitude_m": t.altitude_m,
                       "battery_pct": t.battery_pct, "description": frame.description,
+                      "image": frame.image,
                       "detector": detector, "detections": rows},
             "alerts": [a.model_dump(mode="json") for a in alerts],
         }

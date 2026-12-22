@@ -10,7 +10,7 @@ from .models import Alert, Frame
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS frames (
   run_id TEXT, frame_id INTEGER, ts TEXT, zone TEXT, x REAL, y REAL,
-  altitude_m REAL, battery_pct REAL, description TEXT, detector TEXT,
+  altitude_m REAL, battery_pct REAL, description TEXT, detector TEXT, image TEXT,
   PRIMARY KEY (run_id, frame_id));
 CREATE INDEX IF NOT EXISTS frames_by_time ON frames (run_id, ts);
 CREATE TABLE IF NOT EXISTS detections (
@@ -46,9 +46,9 @@ class Store:
         t = frame.telemetry
         with self._lock, self._db:
             self._db.execute(
-                "INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (run_id, frame.frame_id, t.ts.isoformat(), t.zone, t.x, t.y, t.altitude_m,
-                 t.battery_pct, frame.description, detector))
+                 t.battery_pct, frame.description, detector, frame.image))
             self._db.execute("INSERT INTO frames_fts VALUES (?,?,?)",
                              (frame.description, run_id, frame.frame_id))
             self._db.executemany(

@@ -88,3 +88,16 @@ def test_altitude_and_battery_alerts():
 def test_live_frames_wait_for_the_scenario():
     with pytest.raises(ValueError):
         Run("t", Store(), "quiet_day").add_live("10:00", "garage", "Van.", 40, 90)
+
+
+def test_vehicle_from_an_incident_is_flagged_elsewhere():
+    _, alerts = live(("19:40", "parking lot", "Two men fighting. Silver Audi parked. Red van parked."),
+                     ("19:42", "parking lot", "Silver Audi parked."),
+                     ("19:44", "main gate", "Silver Audi leaving."),
+                     ("19:45", "main gate", "White van leaving."))
+    assert [rules(a) for a in alerts] == [["violence"], [], ["incident_vehicle"], []]
+
+
+def test_one_fight_is_one_alert():
+    _, alerts = live(("15:00", "garage", "Man in a red jacket fighting. Man in a blue coat fighting."))
+    assert rules(alerts[0]) == ["violence"]

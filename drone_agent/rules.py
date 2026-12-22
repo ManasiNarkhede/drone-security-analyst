@@ -10,6 +10,9 @@ COOLDOWN = timedelta(minutes=15)
 LOITER_NIGHT = timedelta(minutes=3)
 LOITER_DAY = timedelta(minutes=10)
 REPEAT_VISITS = 3
+SITE_WIDE = {"low_battery", "altitude_limit"}   # one alert, whatever the zone
+PER_ZONE = {"violence"}                       # one alert, however many people
+INCIDENTS = {"violence", "perimeter_breach", "weapon"}
 
 # rule, severity, what happened, recommendation
 Finding = tuple[str, str, str, str]
@@ -20,6 +23,7 @@ class RuleEngine:
         self.site = site
         self.memory = memory
         self._last: dict[tuple, tuple[datetime, int]] = {}
+        self._at_incident: dict[str, tuple[str, datetime]] = {}   # vehicle -> zone, time
 
     def is_night(self, ts: datetime) -> bool:
         start = time.fromisoformat(self.site["after_hours"]["start"])
@@ -41,13 +45,17 @@ class RuleEngine:
             elif d.category == "person":
                 findings = self._person(d, entity, t.ts, t.zone)
             elif d.category == "vehicle":
-                findings = self._vehicle(d, entity, new_visit, t.ts)
+                findings = self._vehicle(d, entity, new_visit, t.ts, t.zone)
             else:
                 findings = self._object(d, entity)
             # One object raises at most one alert per frame: the most severe.
             top = max(findings, key=lambda f: SEVERITY_RANK[f[1]], default=None)
             if top:
                 self._add(alerts, frame, top, entity)
+        if any(a.rule in INCIDENTS for a in alerts):
+            for _, entity, _ in seen:
+                if entity and entity.category == "vehicle":
+                    self._at_incident[entity.entity_id] = (t.zone, t.ts)
         return alerts
 
     def _telemetry(self, frame: Frame) -> Iterator[Finding]:
@@ -84,6 +92,10 @@ class RuleEngine:
                    "Send security now, call the police and keep the drone on them.")
         if not visitor:
             return
+        if d.action == "prowling":
+            yield ("suspicious_behaviour", "high" if night else "medium",
+                   f"{e.label} behaving suspiciously around vehicles",
+                   "Keep the drone on them and send someone to ask if they need help.")
         limit = LOITER_NIGHT if night else LOITER_DAY
         stayed = d.action in ("standing", "present") and e.dwell() >= limit
         if d.action == "loitering" or stayed:
@@ -100,8 +112,13 @@ class RuleEngine:
             yield ("restricted_zone", "medium", f"{e.label} in a restricted zone",
                    "Ask security to confirm whether they are authorised.")
 
-    def _vehicle(self, d: Detection, e: Entity, new_visit: bool, ts: datetime
-                 ) -> Iterator[Finding]:
+    def _vehicle(self, d: Detection, e: Entity, new_visit: bool, ts: datetime,
+                 zone: str) -> Iterator[Finding]:
+        incident_zone, when = self._at_incident.get(e.entity_id, (zone, ts))
+        if zone != incident_zone:
+            yield ("incident_vehicle", "high",
+                   f"{e.label}, seen at the {when:%H:%M} incident in the {incident_zone}, now",
+                   "Note the plate and direction of travel and pass them to the police.")
         if self.is_registered(e):
             return
         visits = e.visits_on(ts)
@@ -123,8 +140,8 @@ class RuleEngine:
         """Append the alert unless the same one was raised recently at this severity or higher."""
         rule, severity, what, recommendation = finding
         t = frame.telemetry
-        key = (rule, t.zone if rule not in ("low_battery", "altitude_limit") else None,
-               e.entity_id if e else None)
+        key = (rule, None if rule in SITE_WIDE else t.zone,
+               e.entity_id if e and rule not in PER_ZONE else None)
         rank = SEVERITY_RANK[severity]
         last = self._last.get(key)
         if last and t.ts - last[0] < COOLDOWN and rank <= last[1]:

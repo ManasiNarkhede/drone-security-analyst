@@ -94,11 +94,11 @@ def test_gemini_frame_analysis_is_parsed(fake_gemini):
 def test_busy_model_hands_over_to_the_next(run, fake_gemini):
     sent = fake_gemini(None, {"text": "All calm."})
     assert analyst.summarise(run) == {"text": "All calm.", "engine": "gemini"}
-    assert [m in url for m, (url, _) in zip(llm.MODELS, sent, strict=True)] == [True, True]
+    assert [m in url for m, (url, _) in zip(llm.MODELS[:2], sent, strict=True)] == [True, True]
 
 
 def test_offline_summary_when_every_model_is_busy(run, fake_gemini):
-    fake_gemini(None, None)
+    fake_gemini(*[None] * len(llm.MODELS))
     assert analyst.summarise(run)["engine"] == "offline"
 
 

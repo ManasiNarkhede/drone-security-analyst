@@ -51,6 +51,7 @@ PLATE = re.compile(r"\bplate ([A-Z0-9-]{4,10})\b", re.IGNORECASE)
 ACTIONS = [
     ("climbing", r"climb\w*|scal(?:ing|es) "),
     ("forcing", r"cutting|forcing|prying|breaking (?:in|into)|smashing|tampering"),
+    ("prowling", r"prowling|peering|trying (?:car |the )?(?:doors|handles)|hiding"),
     ("lying", r"lying|collapsed|unconscious|motionless|fallen"),
     ("fighting", r"fighting|attacking|assaulting"),
     ("loitering", r"loiter\w*|lingering"),
@@ -136,9 +137,10 @@ text description plus the zone and time. List every object that is actually pres
 
 def gemini_frame(frame: Frame) -> list[Detection]:
     t = frame.telemetry
+    # Text frames are easy to read, so start with the lightest model and save the best one's quota.
     reply = llm.generate(
         f"Zone: {t.zone}\nTime: {t.ts:%H:%M}\n<description>{frame.description}</description>",
-        PROMPT, schema=FrameAnalysis, light=True)
+        PROMPT, schema=FrameAnalysis, models=llm.MODELS[::-1])
     if not isinstance(reply.parsed, FrameAnalysis):
         raise llm.LLMUnavailable("reply did not match the schema")
     return reply.parsed.detections
@@ -146,6 +148,8 @@ def gemini_frame(frame: Frame) -> list[Detection]:
 
 def detect(frame: Frame, use_ai: bool) -> tuple[list[Detection], str]:
     """Return detections and which detector produced them."""
+    if frame.detections is not None:
+        return frame.detections, "image"
     if use_ai:
         try:
             return gemini_frame(frame), "gemini"

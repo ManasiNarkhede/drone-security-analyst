@@ -62,6 +62,9 @@ header h1 { margin-right: auto; }
 .mark.critical, .mark.high, .mark.medium, .mark.low, .badge { background: var(--sev); }
 .badge { color: #fff; border-radius: 4px; padding: .05rem .45rem; font-size: .8rem; font-weight: 600; }
 
+figure { margin: 0 0 1rem; }
+figure img { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 6px; background: var(--line); }
+.with-photo svg { max-width: 420px; }
 svg { width: 100%; height: auto; display: block; }
 svg text { font: 500 2.1px Barlow, "Segoe UI", sans-serif; fill: var(--ink); }
 svg .minor { fill: var(--soft); }
@@ -120,6 +123,8 @@ form.frame .wide { grid-column: 1 / -1; }
 
   <div class="grid">
     <section class="sheet" aria-label="Site plan">
+      <figure id="photo" hidden><img id="photo-img" alt="">
+        <figcaption class="note">Real drone frame: EPFL Mini-drone video dataset</figcaption></figure>
       <svg id="map" viewBox="0 0 100 58" role="img" aria-label="Site plan with the drone's position"></svg>
       <p class="now-text" id="now"></p>
       <p class="note" id="telemetry"></p>
@@ -177,6 +182,8 @@ form.frame .wide { grid-column: 1 / -1; }
 <script>
 const $ = id => document.getElementById(id);
 const SPEED = 1100;
+const READERS = { image: "Photo read by Gemini", gemini: "Simulated frame, read by Gemini",
+  offline: "Simulated frame, read by the offline parser" };
 const RANK = ["low", "medium", "high", "critical"];
 let config, run = null, tab = "frames", searchId = 0;
 
@@ -289,7 +296,8 @@ function renderFrame() {
       ariaCurrent: String(f.frame_id === run.current),
       ariaLabel: `Frame ${f.frame_id}, ${clock(f.ts)}, ${f.zone}${severity ? `, ${severity} alert` : ""}`,
       title: f.description, onclick: () => select(f.frame_id) },
-      el("span", { className: severity ? `mark ${severity}` : "mark" }), clock(f.ts));
+      el("span", { className: severity ? `mark ${severity}` : "mark" }),
+      f.ts.slice(17, 19) === "00" ? clock(f.ts) : f.ts.slice(16, 19));
   }));
   strip.hidden = !run.total;
   strip.scrollLeft = scroll;
@@ -307,9 +315,12 @@ function renderFrame() {
   route.setAttribute("points", run.frames.slice(Math.max(0, index - 4), index + 1).map(p => `${p.x},${p.y}`).join(" "));
   drone.style.display = f ? "" : "none";
   if (f) drone.style.transform = `translate(${f.x}px, ${f.y}px)`;
+  $("photo").hidden = !f?.image;
+  $("photo").parentElement.classList.toggle("with-photo", Boolean(f?.image));
+  if (f?.image) { $("photo-img").src = `previews/${f.image}`; $("photo-img").alt = f.description; }
   $("now").textContent = f ? f.description : "";
   $("telemetry").textContent = f ? `Frame ${f.frame_id}, ${clock(f.ts)}, ${f.zone}. Altitude ${f.altitude_m} m, `
-    + `battery ${f.battery_pct}%. Read ${f.detector === "gemini" ? "by Gemini" : "by the offline parser"}.` : "";
+    + `battery ${f.battery_pct}%. ${READERS[f.detector]}.` : "";
 }
 
 const refs = ids => el("span", { className: "refs" }, ...ids.map(id =>

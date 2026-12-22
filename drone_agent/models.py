@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 Category = Literal["vehicle", "person", "animal", "object", "hazard"]
 Action = Literal[
     "present", "entering", "leaving", "parked", "moving", "standing", "loitering",
-    "climbing", "forcing", "lying", "fighting", "unattended",
+    "climbing", "forcing", "prowling", "lying", "fighting", "unattended",
 ]
 Severity = Literal["low", "medium", "high", "critical"]
 SEVERITY_RANK = {"low": 0, "medium": 1, "high": 2, "critical": 3}
@@ -27,6 +27,9 @@ class Frame(BaseModel):
     frame_id: int
     telemetry: Telemetry
     description: str
+    image: str | None = None
+    detections: "list[Detection] | None" = Field(
+        None, description="Set when the image was read in advance")
 
 
 class Detection(BaseModel):

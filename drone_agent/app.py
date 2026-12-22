@@ -9,11 +9,12 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import analyst, llm
 from .pipeline import Run
-from .simulator import load_scenarios, load_site
+from .simulator import DATA, load_scenarios, load_site
 from .store import Store
 
 MAX_RUNS = 200
@@ -22,6 +23,7 @@ OptionalClock = Annotated[str, Query(pattern=r"^$|" + CLOCK)]
 Zone = Literal[tuple(load_site()["zones"])]
 
 app = FastAPI(title="Drone Security Analyst")
+app.mount("/previews", StaticFiles(directory=DATA / "previews", check_dir=False))
 store = Store(os.getenv("DB_PATH", ":memory:"))
 runs: OrderedDict[str, Run] = OrderedDict()
 chats: dict[str, list[dict]] = {}

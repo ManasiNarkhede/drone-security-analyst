@@ -14,8 +14,10 @@ from google.genai import errors, types
 load_dotenv()
 log = logging.getLogger(__name__)
 
-# Tried in order. Free-tier models are often busy, so a second one takes over.
-MODELS = os.getenv("GEMINI_MODELS", "gemini-4-hydrogen,gemini-3.5-flash-lite").split(",")
+# Tried in order. On the free tier each model is often busy and has its own small daily quota
+# (20 requests for gemini-4-hydrogen in December 2026), so the next one takes over.
+MODELS = os.getenv(
+    "GEMINI_MODELS", "gemini-helium,gemini-4-hydrogen,gemini-3.5-flash-lite").split(",")
 DAILY_CALL_LIMIT = int(os.getenv("DAILY_LLM_CALLS", "300"))
 
 _lock = threading.Lock()
@@ -39,7 +41,7 @@ def client() -> genai.Client:
         _client = genai.Client(
             api_key=os.environ["GOOGLE_API_KEY"],
             http_options=types.HttpOptions(
-                timeout=45_000, retry_options=types.HttpRetryOptions(attempts=1)))
+                retry_options=types.HttpRetryOptions(attempts=1)))
     return _client
 
 
@@ -53,16 +55,15 @@ def _count_call() -> None:
         _calls += 1
 
 
-def generate(prompt: str, system: str, *, history: list[dict] | None = None,
+def generate(prompt: str | list, system: str, *, history: list[dict] | None = None,
              tools: list[Callable] | None = None, schema: type | None = None,
-             thinking: str = "LOW", light: bool = False) -> types.GenerateContentResponse:
-    """Ask each model in turn until one gives a complete reply.
-
-    `light` starts from the last, lightest model, to save the first one's quota.
-    """
+             thinking: str = "LOW", timeout_s: int = 45,
+             models: list[str] | None = None) -> types.GenerateContentResponse:
+    """Ask each model in turn, by default MODELS, until one gives a complete reply."""
     gemini = client()
     config = types.GenerateContentConfig(
         system_instruction=system, tools=tools, response_schema=schema,
+        http_options=types.HttpOptions(timeout=timeout_s * 1000),
         response_mime_type="application/json" if schema else None,
         thinking_config=types.ThinkingConfig(thinking_level=thinking),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(
@@ -70,7 +71,7 @@ def generate(prompt: str, system: str, *, history: list[dict] | None = None,
     past = [types.Content(role="user" if m["role"] == "user" else "model",
                           parts=[types.Part(text=m["content"])]) for m in history or []]
     problem = "no model configured"
-    for model in reversed(MODELS) if light else MODELS:
+    for model in models or MODELS:
         _count_call()
         try:
             reply = gemini.chats.create(
