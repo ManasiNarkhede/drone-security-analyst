@@ -59,6 +59,17 @@ answers. To have it read the text frames too, tick the box in the dashboard or p
 `gemini-helium,gemini-4-hydrogen,gemini-3.5-flash-lite`) and
 `DAILY_LLM_CALLS` (default 300).
 
+## Deploy
+
+```bash
+docker build -t drone-agent .
+docker run -p 8000:8000 --env-file .env drone-agent
+```
+
+On a host such as Render, create a web service from this repository with the Docker runtime, set
+`GOOGLE_API_KEY` as a secret and use `/api/health` as the health check. The container listens on
+`PORT`. Run one instance. Patrols in progress are lost on a restart.
+
 ## Real footage
 
 Gemini reads a whole clip in one request, so it can judge an action from the frames around it.
@@ -118,7 +129,3 @@ purpose only"; the data "may not be commercially distributed".
 
 > M. Bonetto, P. Korshunov, G. Ramponi, T. Ebrahimi, "Privacy in Mini-drone Based Video
 > Surveillance", Workshop on De-identification for privacy protection in multimedia, Ljubljana, 2015.
-
-## Status
-
-The pipeline, index, analyst, command line, dashboard and evaluation are built. Deployment is next.

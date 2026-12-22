@@ -1,7 +1,7 @@
 """Reads real drone frames with Gemini and saves the result, so patrols can replay them.
 
-    python -m drone_agent.footage ../datasets            # all clips not read yet
-    python -m drone_agent.footage ../datasets 16 40      # only these
+    python -m drone_agent.footage datasets            # all clips not read yet
+    python -m drone_agent.footage datasets 16 40      # only these
 
 Footage: EPFL Mini-drone video dataset, as sampled and labelled frames from the UTA/UNT Aerial
 Dataset. Research use only. See the credits in README.md.

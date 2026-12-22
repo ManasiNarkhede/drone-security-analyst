@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt ruff==0.16.6
+      - run: ruff check --extend-ignore DTZ .   # times are site-local on purpose
+      - run: python -m pytest -q
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t drone-agent .
+      - run: docker run -d --name app -e PORT=10000 -p 10000:10000 drone-agent
+      - run: curl --fail --silent --retry 15 --retry-delay 1 --retry-all-errors localhost:10000/api/health
+      - if: failure()
+        run: docker logs app
