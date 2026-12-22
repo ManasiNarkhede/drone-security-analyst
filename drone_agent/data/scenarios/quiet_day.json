@@ -1,0 +1,18 @@
+{
+  "title": "Quiet day (should raise nothing)",
+  "date": "2026-12-16",
+  "frames": [
+    ["07:50", "main gate", 40, 97, "Blue Ford F150 entering through the main gate."],
+    ["08:00", "garage", 35, 94, "Blue Ford F150 parked outside the garage."],
+    ["10:15", "loading dock", 35, 96, "White delivery van parked at the loading dock. A courier carrying a package."],
+    ["12:10", "garage", 35, 95, "Blue Ford F150 parked outside the garage."],
+    ["13:30", "main gate", 40, 97, "Red sedan entering through the main gate."],
+    ["13:36", "parking lot", 40, 95, "Red sedan parked. A woman in a green coat walking to the warehouse."],
+    ["15:00", "main gate", 40, 93, "Red sedan leaving through the main gate."],
+    ["16:20", "perimeter fence", 45, 96, "Perimeter fence intact. A dog running along the outside."],
+    ["18:00", "main gate", 40, 94, "Blue Ford F150 leaving through the main gate."],
+    ["23:30", "main gate", 40, 96, "Security guard walking past the main gate."],
+    ["23:45", "warehouse", 45, 93, "Warehouse exterior. No people, vehicles or smoke visible."]
+  ],
+  "expected_alerts": []
+}

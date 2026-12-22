@@ -1,0 +1,21 @@
+{
+  "title": "Loading dock emergency",
+  "date": "2026-12-15",
+  "frames": [
+    ["14:00", "loading dock", 40, 46, "White delivery van parked at the loading dock. A worker in an orange vest unloading boxes."],
+    ["14:06", "warehouse", 40, 41, "Warehouse exterior clear. No people visible."],
+    ["14:12", "loading dock", 40, 36, "Grey smoke rising behind the white delivery van at the loading dock."],
+    ["14:13", "loading dock", 35, 34, "Fire at the loading dock beside the white delivery van."],
+    ["14:14", "loading dock", 30, 31, "Worker in an orange vest lying on the ground near the loading dock."],
+    ["14:16", "main gate", 40, 26, "Fire truck entering through the main gate."],
+    ["14:18", "loading dock", 40, 18, "Two firefighters standing beside the worker in an orange vest."],
+    ["14:25", "parking lot", 40, 15, "Black backpack left unattended in the parking lot."]
+  ],
+  "expected_alerts": [
+    [3, "fire_or_smoke"],
+    [4, "fire_or_smoke"],
+    [5, "person_down"],
+    [7, "low_battery"],
+    [8, "unattended_object"]
+  ]
+}

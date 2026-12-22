@@ -1,0 +1,16 @@
+{
+  "name": "Northfield Depot",
+  "zones": {
+    "perimeter fence": {"x": 2, "y": 2, "w": 96, "h": 7, "restricted": true},
+    "generator yard": {"x": 4, "y": 13, "w": 20, "h": 15, "restricted": true},
+    "warehouse": {"x": 28, "y": 13, "w": 34, "h": 21, "restricted": false},
+    "loading dock": {"x": 66, "y": 13, "w": 30, "h": 21, "restricted": false},
+    "garage": {"x": 4, "y": 32, "w": 20, "h": 20, "restricted": false},
+    "parking lot": {"x": 28, "y": 38, "w": 34, "h": 14, "restricted": false},
+    "main gate": {"x": 66, "y": 42, "w": 30, "h": 14, "restricted": false}
+  },
+  "registered_vehicles": ["blue ford f150", "white delivery van"],
+  "after_hours": {"start": "22:00", "end": "05:00"},
+  "max_altitude_m": 120,
+  "min_battery_pct": 20
+}

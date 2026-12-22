@@ -1,0 +1,35 @@
+{
+  "title": "A full day, ending at midnight",
+  "date": "2026-12-14",
+  "frames": [
+    ["06:10", "main gate", 40, 98, "Main gate closed. No people or vehicles visible."],
+    ["07:55", "main gate", 40, 91, "Blue Ford F150 entering through the main gate."],
+    ["08:05", "garage", 35, 88, "Blue Ford F150 parked outside the garage. A worker in an orange vest walking toward the warehouse."],
+    ["09:20", "main gate", 40, 96, "Silver van entering through the main gate, side windows covered."],
+    ["09:26", "parking lot", 40, 94, "Silver van parked at the far end, engine running."],
+    ["09:41", "main gate", 40, 90, "Silver van leaving through the main gate."],
+    ["10:30", "loading dock", 35, 97, "White delivery van parked at the loading dock. A courier unloading boxes."],
+    ["11:15", "main gate", 40, 93, "Blue Ford F150 leaving through the main gate."],
+    ["12:00", "main gate", 40, 99, "Blue Ford F150 entering through the main gate."],
+    ["12:04", "garage", 35, 97, "Blue Ford F150 parked outside the garage."],
+    ["13:40", "main gate", 40, 95, "Silver van entering through the main gate."],
+    ["13:52", "main gate", 40, 91, "Silver van leaving through the main gate."],
+    ["15:10", "warehouse", 45, 96, "Two workers walking beside the warehouse."],
+    ["17:25", "main gate", 40, 94, "Silver van entering through the main gate, slowing near the generator yard road."],
+    ["17:38", "main gate", 40, 90, "Silver van leaving through the main gate."],
+    ["18:30", "main gate", 40, 97, "Blue Ford F150 leaving through the main gate."],
+    ["21:00", "parking lot", 40, 95, "Parking lot empty. No vehicles."],
+    ["23:10", "main gate", 40, 93, "Security guard walking past the main gate."],
+    ["23:58", "main gate", 40, 90, "Person in a dark hoodie standing near the main gate."],
+    ["00:01", "main gate", 30, 88, "Person in a dark hoodie still standing near the main gate, looking at the lock."],
+    ["00:09", "perimeter fence", 30, 85, "Person in a dark hoodie climbing the perimeter fence."],
+    ["00:12", "generator yard", 30, 83, "Person in a dark hoodie running through the generator yard."]
+  ],
+  "expected_alerts": [
+    [14, "repeat_unregistered_vehicle"],
+    [19, "after_hours_person"],
+    [20, "loitering"],
+    [21, "perimeter_breach"],
+    [22, "after_hours_person"]
+  ]
+}
