@@ -30,7 +30,7 @@ runs_lock = threading.Lock()
 
 class NewRun(BaseModel):
     scenario: str | None = None
-    use_claude: bool = False
+    use_ai: bool = False
 
 
 class LiveFrame(BaseModel):
@@ -66,7 +66,7 @@ def health() -> dict:
 @app.get("/api/config")
 def config() -> dict:
     return {
-        "site": load_site(), "claude": llm.enabled(),
+        "site": load_site(), "ai": llm.enabled(),
         "scenarios": [{"id": k, "title": v["title"]} for k, v in load_scenarios().items()],
     }
 
@@ -75,7 +75,7 @@ def config() -> dict:
 def create_run(body: NewRun) -> dict:
     if body.scenario is not None and body.scenario not in load_scenarios():
         raise HTTPException(422, "Unknown scenario.")
-    run = Run(uuid.uuid4().hex, store, body.scenario, body.use_claude and llm.enabled())
+    run = Run(uuid.uuid4().hex, store, body.scenario, body.use_ai and llm.enabled())
     with runs_lock:
         runs[run.run_id] = run
         chats[run.run_id] = []

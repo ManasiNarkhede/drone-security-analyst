@@ -15,11 +15,11 @@ PHRASES = {"present": "spotted", "lying": "lying on the ground", "forcing": "for
 
 class Run:
     def __init__(self, run_id: str, store: Store, scenario: str | None = None,
-                 use_claude: bool = False):
+                 use_ai: bool = False):
         """`scenario=None` starts an empty site that only receives live frames."""
         self.run_id = run_id
         self.store = store
-        self.use_claude = use_claude
+        self.use_ai = use_ai
         self.pending = scenario_frames(scenario) if scenario else []
         self.total = len(self.pending)
         self.processed = 0
@@ -48,7 +48,7 @@ class Run:
 
     def _process(self, frame: Frame) -> dict:
         t = frame.telemetry
-        detections, detector = detect(frame, self.use_claude)
+        detections, detector = detect(frame, self.use_ai)
         seen, rows = [], []
         for d in detections:
             entity, new_visit = (None, False) if d.category == "hazard" else self.memory.observe(

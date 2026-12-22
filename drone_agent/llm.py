@@ -1,45 +1,86 @@
-"""Claude client settings and a daily call cap, shared by perception and the analyst."""
+"""Gemini access: model fallback and a daily call cap, shared by perception and the analyst."""
 
+import logging
 import os
 import threading
+from collections.abc import Callable
 from datetime import date
 
-import anthropic
+import httpx
+from dotenv import load_dotenv
+from google import genai
+from google.genai import errors, types
 
-MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-6")
+load_dotenv()
+log = logging.getLogger(__name__)
+
+# Tried in order. Free-tier models are often busy, so a second one takes over.
+MODELS = os.getenv("GEMINI_MODELS", "gemini-4-hydrogen,gemini-3.5-flash-lite").split(",")
 DAILY_CALL_LIMIT = int(os.getenv("DAILY_LLM_CALLS", "300"))
-
-# If the model declines a request, the API retries it on a fallback model.
-COMMON = {
-    "model": MODEL,
-    "betas": ["server-side-fallback-2026-07-01"],
-    "fallbacks": "default",
-}
 
 _lock = threading.Lock()
 _day, _calls = date.today(), 0
-_client: anthropic.Anthropic | None = None
+_client: genai.Client | None = None
 
 
 class LLMUnavailable(Exception):
-    """No key, cap reached, or the call produced nothing usable. Callers use the fallback."""
+    """No key, cap reached, or no model gave a usable reply. Callers use the offline fallback."""
 
 
 def enabled() -> bool:
-    return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
+    return bool(os.getenv("GOOGLE_API_KEY"))
 
 
-def client() -> anthropic.Anthropic:
-    """Return the client, counting one use against today's cap."""
-    global _client, _day, _calls
+def client() -> genai.Client:
+    global _client
     if not enabled():
         raise LLMUnavailable("no API key configured")
+    if _client is None:
+        _client = genai.Client(
+            api_key=os.environ["GOOGLE_API_KEY"],
+            http_options=types.HttpOptions(
+                timeout=45_000, retry_options=types.HttpRetryOptions(attempts=1)))
+    return _client
+
+
+def _count_call() -> None:
+    global _day, _calls
     with _lock:
         if _day != date.today():
             _day, _calls = date.today(), 0
         if _calls >= DAILY_CALL_LIMIT:
             raise LLMUnavailable("daily model call limit reached")
         _calls += 1
-        if _client is None:
-            _client = anthropic.Anthropic(timeout=60.0)
-        return _client
+
+
+def generate(prompt: str, system: str, *, history: list[dict] | None = None,
+             tools: list[Callable] | None = None, schema: type | None = None,
+             thinking: str = "LOW", light: bool = False) -> types.GenerateContentResponse:
+    """Ask each model in turn until one gives a complete reply.
+
+    `light` starts from the last, lightest model, to save the first one's quota.
+    """
+    gemini = client()
+    config = types.GenerateContentConfig(
+        system_instruction=system, tools=tools, response_schema=schema,
+        response_mime_type="application/json" if schema else None,
+        thinking_config=types.ThinkingConfig(thinking_level=thinking),
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(
+            maximum_remote_calls=6) if tools else None)
+    past = [types.Content(role="user" if m["role"] == "user" else "model",
+                          parts=[types.Part(text=m["content"])]) for m in history or []]
+    problem = "no model configured"
+    for model in reversed(MODELS) if light else MODELS:
+        _count_call()
+        try:
+            reply = gemini.chats.create(
+                model=model, config=config, history=past).send_message(prompt)
+        except (errors.APIError, httpx.HTTPError) as e:
+            problem = f"{model}: {e}"
+        else:
+            reason = reply.candidates[0].finish_reason if reply.candidates else None
+            if reason == types.FinishReason.STOP and reply.text:
+                return reply
+            problem = f"{model}: stopped with {reason}"
+        log.warning("Model call failed (%s)", problem)
+    raise LLMUnavailable(problem)

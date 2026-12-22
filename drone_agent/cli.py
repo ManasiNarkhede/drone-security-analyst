@@ -10,14 +10,14 @@ from .store import Store
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run a drone patrol scenario.")
     parser.add_argument("scenario", choices=load_scenarios(), nargs="?", default="day_and_night")
-    parser.add_argument("--detector", choices=["offline", "claude"], default="offline")
+    parser.add_argument("--detector", choices=["offline", "gemini"], default="offline")
     parser.add_argument("--db", default=":memory:", help="SQLite file to keep the index in")
     parser.add_argument("--query", help="afterwards, list frames containing this object")
     args = parser.parse_args()
 
     store = Store(args.db)
     store.delete_run(args.scenario)
-    run = Run(args.scenario, store, args.scenario, args.detector == "claude")
+    run = Run(args.scenario, store, args.scenario, args.detector == "gemini")
     while result := run.step():
         for d in result["frame"]["detections"]:
             print(f"LOG    {d['log']}")

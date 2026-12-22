@@ -12,7 +12,7 @@ ALERT  [high] Person in dark hoodie loitering at main gate, 00:01.
 
 ## How it works
 
-1. **Perception** turns each frame into typed detections, using Claude or an offline parser.
+1. **Perception** turns each frame into typed detections, using Gemini or an offline parser.
 2. **Memory** links detections into people and vehicles with visits and time on site.
 3. **Rules** decide alerts, so the same frames always give the same alerts.
 4. **Index** stores every frame in SQLite, searchable by time, object, zone and text.
@@ -20,7 +20,7 @@ ALERT  [high] Person in dark hoodie loitering at main gate, 00:01.
 
 ```mermaid
 flowchart LR
-    S[Simulator<br/>telemetry + frame text] --> P[Perception<br/>Claude or offline parser]
+    S[Simulator<br/>telemetry + frame text] --> P[Perception<br/>Gemini or offline parser]
     L[Frame typed in dashboard] --> P
     P -->|typed detections| M[Entity memory<br/>who, where, how long, how often]
     M --> R[Rule engine]
@@ -47,13 +47,16 @@ Scenarios: `day_and_night`, `emergency`, `quiet_day`.
 In the dashboard you can watch a patrol, search its frames, ask questions and send your own
 frames through the same pipeline.
 
-It runs without an API key. With `ANTHROPIC_API_KEY` set, Claude writes the summary and
-answers; to have it read the frames too, tick the box in the dashboard or pass
-`--detector claude`. Optional settings: `CLAUDE_MODEL` (default `claude-opus-5-6`) and
+It runs without an API key. With `GOOGLE_API_KEY` in a `.env` file (a free-tier
+[Gemini key](https://aistudio.google.com/apikey) is enough), Gemini writes the summary and answers; to have it read the frames too, tick the box in the dashboard or pass
+`--detector gemini`. Optional settings: `GEMINI_MODELS` (tried in order, default
+`gemini-4-hydrogen,gemini-3.5-flash-lite`) and
 `DAILY_LLM_CALLS` (default 300).
 
 ## Limits
 
+- Google may use what is sent to the free tier to improve its products, including frames and
+  questions typed into a public demo.
 - Run the server as one process: active patrols are held in memory.
 - Frames are text descriptions, not real video.
 - People and vehicles are matched on appearance, so lookalikes can be merged.

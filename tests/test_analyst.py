@@ -1,11 +1,12 @@
 import json
 
-import httpx2
+import httpx
 import pytest
-from anthropic import Anthropic, DefaultHttpxClient
+from google import genai
+from google.genai import types
 
 from drone_agent import analyst, llm
-from drone_agent.perception import claude_frame
+from drone_agent.perception import gemini_frame
 from drone_agent.pipeline import Run
 from drone_agent.simulator import scenario_frames
 from drone_agent.store import Store
@@ -19,22 +20,36 @@ def run():
     return r
 
 
-def fake_claude(monkeypatch, *contents):
-    """Serve canned API replies through the real SDK. Returns the requests it sent."""
-    replies, sent = list(contents), []
+@pytest.fixture(scope="module")
+def sdk():
+    """One SDK client for the module, since building it takes seconds. Tests set the handler."""
+    route = {}
+    client = genai.Client(api_key="test", http_options=types.HttpOptions(
+        httpx_client=httpx.Client(transport=httpx.MockTransport(lambda r: route["handler"](r))),
+        retry_options=types.HttpRetryOptions(attempts=1)))
+    return client, route
+
+
+@pytest.fixture
+def fake_gemini(sdk, monkeypatch):
+    client, route = sdk
+    monkeypatch.setattr(llm, "client", lambda: client)
+    return lambda *replies: _serve(route, *replies)
+
+
+def _serve(route, *replies):
+    """Serve canned replies through the real SDK. Returns the requests it sent."""
+    queue, sent = list(replies), []
 
     def handler(request):
-        sent.append(json.loads(request.content))
-        content = replies.pop(0)
-        stop = "tool_use" if content[-1]["type"] == "tool_use" else "end_turn"
-        return httpx2.Response(200, json={
-            "id": "msg_1", "type": "message", "role": "assistant", "model": llm.MODEL,
-            "content": content, "stop_reason": stop, "stop_sequence": None,
-            "usage": {"input_tokens": 1, "output_tokens": 1}})
+        sent.append((str(request.url), json.loads(request.content)))
+        part = queue.pop(0)
+        if part is None:
+            return httpx.Response(503, json={"error": {"code": 503, "message": "busy"}})
+        return httpx.Response(200, json={"candidates": [
+            {"content": {"role": "model", "parts": [part]}, "finishReason": "STOP"}]})
 
-    client = Anthropic(api_key="test", http_client=DefaultHttpxClient(
-        transport=httpx2.MockTransport(handler)))
-    monkeypatch.setattr(llm, "client", lambda: client)
+    route["handler"] = handler
     return sent
 
 
@@ -57,21 +72,37 @@ def test_offline_answer_admits_no_match(run):
     assert "could not match" in analyst.ask(run, "Where is the giraffe?", [])["text"]
 
 
-def test_claude_answer_uses_the_index_and_drops_invented_citations(run, monkeypatch):
-    sent = fake_claude(
-        monkeypatch,
-        [{"type": "tool_use", "id": "tu_1", "name": "search_frames", "input": {"obj": "truck"}}],
-        [{"type": "text", "text": "The Ford entered twice [F2] [F9] [F99]."}])
+def test_gemini_answer_uses_the_index_and_drops_invented_citations(run, fake_gemini):
+    sent = fake_gemini(
+        {"functionCall": {"name": "search_frames", "args": {"obj": "truck"}}},
+        {"text": "The Ford entered twice [F2, F9, F99]."})
     answer = analyst.ask(run, "How often did the truck enter?", [])
-    assert answer == {"text": "The Ford entered twice [F2] [F9].", "engine": "claude",
+    assert answer == {"text": "The Ford entered twice [F2] [F9].", "engine": "gemini",
                       "citations": [2, 9]}
-    assert "Blue Ford F150 entering" in json.dumps(sent[1]["messages"][-1])
+    assert "Blue Ford F150 entering" in json.dumps(sent[1][1]["contents"][-1])
 
 
-def test_claude_frame_analysis_is_parsed(monkeypatch):
+def test_gemini_frame_analysis_is_parsed(fake_gemini):
     detection = {"category": "vehicle", "type": "truck", "color": "blue", "action": "entering"}
-    sent = fake_claude(
-        monkeypatch, [{"type": "text", "text": json.dumps({"detections": [detection]})}])
-    [d] = claude_frame(scenario_frames("quiet_day")[0])
+    sent = fake_gemini({"text": json.dumps({"detections": [detection]})})
+    [d] = gemini_frame(scenario_frames("quiet_day")[0])
     assert (d.type, d.color) == ("truck", "blue")
-    assert "<description>" in sent[0]["messages"][0]["content"]
+    assert "<description>" in json.dumps(sent[0][1]["contents"])
+    assert llm.MODELS[-1] in sent[0][0]
+
+
+def test_busy_model_hands_over_to_the_next(run, fake_gemini):
+    sent = fake_gemini(None, {"text": "All calm."})
+    assert analyst.summarise(run) == {"text": "All calm.", "engine": "gemini"}
+    assert [m in url for m, (url, _) in zip(llm.MODELS, sent, strict=True)] == [True, True]
+
+
+def test_offline_summary_when_every_model_is_busy(run, fake_gemini):
+    fake_gemini(None, None)
+    assert analyst.summarise(run)["engine"] == "offline"
+
+
+def test_daily_cap_stops_calls(run, fake_gemini, monkeypatch):
+    sent = fake_gemini()
+    monkeypatch.setattr(llm, "DAILY_CALL_LIMIT", 0)
+    assert analyst.summarise(run)["engine"] == "offline" and sent == []

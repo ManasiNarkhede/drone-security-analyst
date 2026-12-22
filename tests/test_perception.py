@@ -33,11 +33,11 @@ def test_count():
     assert parse_frame("Two workers walking.")[0].count == 2
 
 
-def test_falls_back_when_claude_is_unavailable():
-    detections, source = detect(scenario_frames("quiet_day")[0], use_claude=True)
+def test_falls_back_when_gemini_is_unavailable():
+    detections, source = detect(scenario_frames("quiet_day")[0], use_ai=True)
     assert source == "offline" and detections[0].type == "truck"
 
 
-def test_uses_claude_output_when_available(monkeypatch):
-    monkeypatch.setattr(perception, "claude_frame", lambda f: [])
-    assert detect(scenario_frames("quiet_day")[0], use_claude=True) == ([], "claude")
+def test_uses_gemini_output_when_available(monkeypatch):
+    monkeypatch.setattr(perception, "gemini_frame", lambda f: [])
+    assert detect(scenario_frames("quiet_day")[0], use_ai=True) == ([], "gemini")

@@ -105,7 +105,7 @@ form.frame .wide { grid-column: 1 / -1; }
 <div class="page">
   <header>
     <h1 id="site">Drone Security Analyst</h1>
-    <label class="check" id="claude-box" hidden><input type="checkbox" id="claude"> Read frames with Claude</label>
+    <label class="check" id="ai-box" hidden><input type="checkbox" id="ai"> Read frames with Gemini</label>
     <select id="scenario" aria-label="Patrol to watch"></select>
     <button class="main" id="start">Start patrol</button>
     <button id="pause" disabled>Pause</button>
@@ -219,7 +219,7 @@ const guard = fn => async (...args) => { try { showError(null); await fn(...args
 const start = guard(async () => {
   const scenario = $("scenario").value || null;
   if (run) run.stopped = true;
-  const created = await api("runs", { scenario, use_claude: $("claude").checked });
+  const created = await api("runs", { scenario, use_ai: $("ai").checked });
   run = { id: created.run_id, total: created.total, frames: [], alerts: [], current: null,
     done: !scenario, paused: false, fast: false, stopped: false };
   $("chat").replaceChildren();
@@ -256,7 +256,7 @@ async function summarise(r) {
   const s = await api(`runs/${r.id}/summary`, null, "POST");
   if (r !== run) return;
   $("summary").textContent = s.text;
-  $("summary-note").textContent = s.engine === "claude" ? "Summary written by Claude."
+  $("summary-note").textContent = s.engine === "gemini" ? "Summary written by Gemini."
     : "Summary built offline from the alerts.";
 }
 function select(id) { run.current = id; renderFrame(); }
@@ -309,7 +309,7 @@ function renderFrame() {
   if (f) drone.style.transform = `translate(${f.x}px, ${f.y}px)`;
   $("now").textContent = f ? f.description : "";
   $("telemetry").textContent = f ? `Frame ${f.frame_id}, ${clock(f.ts)}, ${f.zone}. Altitude ${f.altitude_m} m, `
-    + `battery ${f.battery_pct}%. Read ${f.detector === "claude" ? "by Claude" : "by the offline parser"}.` : "";
+    + `battery ${f.battery_pct}%. Read ${f.detector === "gemini" ? "by Gemini" : "by the offline parser"}.` : "";
 }
 
 const refs = ids => el("span", { className: "refs" }, ...ids.map(id =>
@@ -359,7 +359,7 @@ const ask = guard(async question => {
     const a = await api(`runs/${r.id}/ask`, { question });
     const parts = a.text.split(/\[F(\d+)\]/).map((part, i) => i % 2 ? refs([Number(part)]) : part);
     pending.replaceWith(el("div", {}, el("p", {}, ...parts),
-      el("p", { className: "note" }, a.engine === "claude" ? "Answered by Claude." : "Answered offline by keyword.")));
+      el("p", { className: "note" }, a.engine === "gemini" ? "Answered by Gemini." : "Answered offline by keyword.")));
   } catch (e) { pending.remove(); throw e; }
   chat.scrollTop = chat.scrollHeight;
 });
@@ -403,8 +403,8 @@ const QUESTIONS = ["What objects were in the video?", "How many times did the bl
   config = await api("config");
   document.title = `${config.site.name}: Drone Security Analyst`;
   $("site").textContent = `${config.site.name} drone security`;
-  $("claude-box").hidden = !config.claude;
-  $("claude-box").style.display = config.claude ? "" : "none";
+  $("ai-box").hidden = !config.ai;
+  $("ai-box").style.display = config.ai ? "" : "none";
   $("scenario").append(...config.scenarios.map(s => el("option", { value: s.id }, s.title)),
     el("option", { value: "" }, "Empty site (send your own frames)"));
   for (const select of document.querySelectorAll("select[name=zone]"))

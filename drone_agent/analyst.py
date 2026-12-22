@@ -1,15 +1,12 @@
 """One-sentence summary and follow-up answers over a run's index.
 
-Claude reads the index through read-only tools and must cite frames. Without Claude, simple
+Gemini reads the index through read-only tools and must cite frames. Without it, simple
 templates over the same queries are used.
 """
 
 import json
 import logging
 import re
-
-import anthropic
-from anthropic import beta_tool
 
 from . import llm
 from .models import SEVERITY_RANK
@@ -18,6 +15,7 @@ from .simulator import load_site
 
 log = logging.getLogger(__name__)
 CITATION = re.compile(r"\s?\[F(\d+)\]")
+GROUPED = re.compile(r"\[(F\d+(?:\s*,\s*F\d+)+)\]")
 
 SUMMARY_PROMPT = """Summarise this drone patrol for the property owner in exactly one sentence of \
 at most 45 words. Lead with what needs their attention, or say plainly that nothing did. Use only \
@@ -36,31 +34,25 @@ that a person is linked to a vehicle as fact.
 Zones: {zones}"""
 
 
-def _text(message) -> str:
-    if message.stop_reason != "end_turn":
-        raise llm.LLMUnavailable(f"no usable output: {message.stop_reason}")
-    text = "".join(b.text for b in message.content if b.type == "text").strip()
-    if not text:
-        raise llm.LLMUnavailable("empty reply")
-    return text
-
-
-def _with_fallback(run: Run, claude, offline, *args) -> dict:
+def _with_fallback(run: Run, gemini, offline, *args) -> dict:
     try:
-        text, engine = claude(run, *args), "claude"
-    except (llm.LLMUnavailable, anthropic.APIError) as e:
+        text, engine = gemini(run, *args), "gemini"
+    except llm.LLMUnavailable as e:
         log.warning("Analyst: using offline answer (%s)", e)
         text, engine = offline(run, *args), "offline"
     return {"text": text, "engine": engine}
 
 
 def summarise(run: Run) -> dict:
-    return _with_fallback(run, _claude_summary, _offline_summary)
+    return _with_fallback(run, _gemini_summary, _offline_summary)
 
 
 def ask(run: Run, question: str, history: list[dict]) -> dict:
     """Answer a question. Citations of frames that do not exist are removed."""
-    answer = _with_fallback(run, _claude_answer, _offline_answer, question, history)
+    answer = _with_fallback(run, _gemini_answer, _offline_answer, question, history)
+    # Models sometimes write [F1, F2]; split it so each frame is checked and linked.
+    answer["text"] = GROUPED.sub(
+        lambda m: " ".join(f"[{n.strip()}]" for n in m.group(1).split(",")), answer["text"])
     known = {f["frame_id"] for f in run.store.search(run.run_id)}
     answer["text"] = CITATION.sub(
         lambda m: m.group(0) if int(m.group(1)) in known else "", answer["text"])
@@ -73,19 +65,16 @@ def _alerts(run: Run) -> list[dict]:
     return [{k: a[k] for k in keys} for a in run.store.alerts(run.run_id)]
 
 
-def _claude_summary(run: Run) -> str:
+def _gemini_summary(run: Run) -> str:
     facts = {
         "frames": [f"{f['ts'][11:16]} {f['zone']}: {f['description']}"
                    for f in run.store.search(run.run_id)],
         "alerts": _alerts(run),
     }
-    return _text(llm.client().beta.messages.create(
-        **llm.COMMON, max_tokens=8000, system=SUMMARY_PROMPT, output_config={"effort": "low"},
-        messages=[{"role": "user", "content": json.dumps(facts)}]))
+    return llm.generate(json.dumps(facts), SUMMARY_PROMPT).text.strip()
 
 
-def _claude_answer(run: Run, question: str, history: list[dict]) -> str:
-    @beta_tool
+def _gemini_answer(run: Run, question: str, history: list[dict]) -> str:
     def search_frames(obj: str = "", zone: str = "", text: str = "", start: str = "",
                       end: str = "") -> str:
         """Find processed frames. Every filter is optional and they are combined with AND.
@@ -102,23 +91,19 @@ def _claude_answer(run: Run, question: str, history: list[dict]) -> str:
              "description": f["description"], "log": [d["log"] for d in f["detections"]]}
             for f in run.store.search(run.run_id, obj, zone, text, start, end)])
 
-    @beta_tool
     def list_alerts() -> str:
         """List every alert raised, with severity, context, recommendation and evidence frames."""
         return json.dumps(_alerts(run))
 
-    @beta_tool
     def list_entities() -> str:
         """List each distinct person, vehicle and object with visit count, times and frames."""
         return json.dumps([e.summary() for e in run.memory.entities])
 
     site = load_site()
-    runner = llm.client().beta.messages.tool_runner(
-        **llm.COMMON, max_tokens=8000, max_iterations=6, output_config={"effort": "medium"},
-        system=ASK_PROMPT.format(site=site["name"], zones=", ".join(site["zones"])),
-        tools=[search_frames, list_alerts, list_entities],
-        messages=[*history, {"role": "user", "content": question}])
-    return _text(runner.until_done())
+    return llm.generate(
+        question, ASK_PROMPT.format(site=site["name"], zones=", ".join(site["zones"])),
+        history=history, tools=[search_frames, list_alerts, list_entities],
+        thinking="MEDIUM").text.strip()
 
 
 def _offline_summary(run: Run) -> str:
