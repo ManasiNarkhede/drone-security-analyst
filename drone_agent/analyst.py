@@ -16,7 +16,7 @@ from .simulator import load_site
 
 log = logging.getLogger(__name__)
 CITATION = re.compile(r"\s?\[F(\d+)\]")
-GROUPED = re.compile(r"\[(F\d+(?:\s*,\s*F\d+)+)\]")
+GROUPED = re.compile(r"\[(F\d+(?:\s*[,–-]\s*F?\d+)+)\]")
 MAX_REPLIES = 200
 _replies: dict[tuple, str] = {}   # visitors replay the same patrols, so reuse Gemini's replies
 
@@ -30,7 +30,8 @@ ASK_PROMPT = """You are the security analyst for {site}. You answer the property
 about one drone patrol using the tools, which read the index of processed frames.
 
 - Look things up before answering. If the index does not hold the answer, say so.
-- Cite the frames behind each claim as [F12]. Cite only frames a tool returned.
+- Cite the frames behind each claim as [F12], at most three per claim and never as a range. Cite \
+only frames a tool returned.
 - Separate what was seen from what you infer. Appearance matching can be wrong, so do not state \
 that a person is linked to a vehicle as fact.
 - Answer in one to four plain sentences. If action is needed, say what to do.
@@ -65,9 +66,10 @@ def summarise(run: Run) -> dict:
 def ask(run: Run, question: str, history: list[dict]) -> dict:
     """Answer a question. Citations of frames that do not exist are removed."""
     answer = _with_fallback(run, _gemini_answer, _offline_answer, question, history)
-    # Models sometimes write [F1, F2]; split it so each frame is checked and linked.
+    # Models sometimes write [F1, F4-F9]; split it so each frame is checked and linked. A range
+    # becomes its two ends.
     answer["text"] = GROUPED.sub(
-        lambda m: " ".join(f"[{n.strip()}]" for n in m.group(1).split(",")), answer["text"])
+        lambda m: " ".join(f"[F{n}]" for n in re.findall(r"\d+", m.group(1))), answer["text"])
     known = {f["frame_id"] for f in run.store.search(run.run_id)}
     answer["text"] = CITATION.sub(
         lambda m: m.group(0) if int(m.group(1)) in known else "", answer["text"])

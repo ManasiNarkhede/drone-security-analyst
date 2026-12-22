@@ -114,3 +114,10 @@ def test_identical_patrols_share_one_gemini_reply(run, fake_gemini):
     assert len(sent) == 1
     run.add_live("10:00", "garage", "Man with a knife.", 40, 90)
     assert analyst.summarise(run)["text"] == "A knife was seen."
+
+
+def test_grouped_and_ranged_citations_are_checked_one_by_one(run, fake_gemini):
+    fake_gemini({"text": "A van [F2, F4-F6] and a car [F7–99]."})
+    answer = analyst.ask(run, "What was seen?", [])
+    assert answer["text"] == "A van [F2] [F4] [F6] and a car [F7]."
+    assert answer["citations"] == [2, 4, 6, 7]
