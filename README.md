@@ -37,23 +37,29 @@ flowchart LR
 
 ```bash
 pip install -r requirements.txt
-python -m drone_agent.cli day_and_night --query truck
+uvicorn drone_agent.app:app                              # dashboard at http://localhost:8000
+python -m drone_agent.cli day_and_night --query truck    # same pipeline in the terminal
 python -m pytest
 ```
 
 Scenarios: `day_and_night`, `emergency`, `quiet_day`.
 
-It runs without an API key. To use Claude, set `ANTHROPIC_API_KEY` and add
+In the dashboard you can watch a patrol, search its frames, ask questions and send your own
+frames through the same pipeline.
+
+It runs without an API key. With `ANTHROPIC_API_KEY` set, Claude writes the summary and
+answers; to have it read the frames too, tick the box in the dashboard or pass
 `--detector claude`. Optional settings: `CLAUDE_MODEL` (default `claude-opus-5-6`) and
 `DAILY_LLM_CALLS` (default 300).
 
 ## Limits
 
+- Run the server as one process: active patrols are held in memory.
 - Frames are text descriptions, not real video.
 - People and vehicles are matched on appearance, so lookalikes can be merged.
 - The offline parser only knows the words in its vocabulary.
 
 ## Status
 
-The pipeline, index, command line and analyst are built. The dashboard, evaluation and
-deployment are next.
+The pipeline, index, analyst, command line and dashboard are built. Evaluation and deployment
+are next.

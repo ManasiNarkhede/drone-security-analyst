@@ -81,7 +81,7 @@ class RuleEngine:
         if d.action in ("climbing", "forcing") and (visitor or night):
             verb = "climbing a barrier" if d.action == "climbing" else "forcing entry"
             yield ("perimeter_breach", "critical", f"{e.label} {verb}",
-                   "Send security now, call the police and keep the drone on the person.")
+                   "Send security now, call the police and keep the drone on them.")
         if not visitor:
             return
         limit = LOITER_NIGHT if night else LOITER_DAY
