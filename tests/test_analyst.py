@@ -106,3 +106,11 @@ def test_daily_cap_stops_calls(run, fake_gemini, monkeypatch):
     sent = fake_gemini()
     monkeypatch.setattr(llm, "DAILY_CALL_LIMIT", 0)
     assert analyst.summarise(run)["engine"] == "offline" and sent == []
+
+
+def test_identical_patrols_share_one_gemini_reply(run, fake_gemini):
+    sent = fake_gemini({"text": "Two alerts."}, {"text": "A knife was seen."})
+    assert [analyst.summarise(run)["text"] for _ in range(2)] == ["Two alerts."] * 2
+    assert len(sent) == 1
+    run.add_live("10:00", "garage", "Man with a knife.", 40, 90)
+    assert analyst.summarise(run)["text"] == "A knife was seen."

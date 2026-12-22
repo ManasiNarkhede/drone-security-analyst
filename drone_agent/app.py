@@ -2,6 +2,7 @@
 
 import os
 import threading
+import time
 import uuid
 from collections import OrderedDict
 from pathlib import Path
@@ -18,6 +19,7 @@ from .simulator import DATA, load_scenarios, load_site
 from .store import Store
 
 MAX_RUNS = 200
+SKIP_SECONDS = 3   # longest one skip request works before reporting back
 CLOCK = r"^([01]\d|2[0-3]):[0-5]\d$"
 OptionalClock = Annotated[str, Query(pattern=r"^$|" + CLOCK)]
 Zone = Literal[tuple(load_site()["zones"])]
@@ -60,7 +62,7 @@ def dashboard() -> FileResponse:
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])   # uptime monitors often send HEAD
 def health() -> dict:
     return {"status": "ok"}
 
@@ -93,6 +95,16 @@ def step(run_id: str) -> dict:
     run = get_run(run_id)
     result = run.step()
     return {"result": result, "done": not run.pending}
+
+
+@app.post("/api/runs/{run_id}/skip")
+def skip(run_id: str) -> dict:
+    """Process many frames in one request. Call again until `done`."""
+    run = get_run(run_id)
+    results, deadline = [], time.monotonic() + SKIP_SECONDS
+    while time.monotonic() < deadline and (result := run.step()):
+        results.append(result)
+    return {"results": results, "done": not run.pending}
 
 
 @app.post("/api/runs/{run_id}/frames", status_code=201)

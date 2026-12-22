@@ -46,3 +46,24 @@ def test_old_runs_are_evicted(monkeypatch):
     old = start()
     start()
     assert client.post(f"/api/runs/{old}/step").status_code == 404
+
+
+def test_skip_gives_the_same_alerts_as_stepping():
+    run, results, done = start("real_footage"), [], False
+    client.post(f"/api/runs/{run}/step")
+    while not done:
+        reply = client.post(f"/api/runs/{run}/skip").json()
+        results += reply["results"]
+        done = reply["done"]
+    assert [r["frame"]["frame_id"] for r in results] == list(range(2, 63))
+    assert [a["rule"] for r in results for a in r["alerts"]] == ["person_down", "violence"]
+
+
+def test_skip_reports_back_when_time_is_up(monkeypatch):
+    monkeypatch.setattr(app_module, "SKIP_SECONDS", 0)
+    assert client.post(f"/api/runs/{start('quiet_day')}/skip").json() == {
+        "results": [], "done": False}
+
+
+def test_health_accepts_uptime_monitors():
+    assert client.head("/api/health").status_code == client.get("/api/health").status_code == 200

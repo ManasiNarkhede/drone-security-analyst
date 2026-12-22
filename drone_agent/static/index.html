@@ -33,10 +33,11 @@ label { font-size: .875rem; color: var(--soft); display: grid; gap: .2rem; }
 :focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
 .page { max-width: 1320px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
 header { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
-header h1 { margin-right: auto; }
+.name { margin-right: auto; }
 .check { display: flex; align-items: center; gap: .4rem; color: var(--ink); }
 .summary { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.2;
-  max-width: 38ch; margin: 1.5rem 0 .3rem; text-wrap: balance; }
+  max-width: 38ch; margin: 0 0 .3rem; text-wrap: balance; }
+.summary-title { margin: 1.5rem 0 .2rem; color: var(--soft); }
 .note { color: var(--soft); font-size: .9rem; margin: 0; }
 .error { background: #fff; border-left: 4px solid var(--critical); padding: .6rem .9rem; margin: 1rem 0 0; }
 .sheet { background: var(--sheet); border-radius: 10px; padding: 1.1rem; min-width: 0; }
@@ -107,7 +108,7 @@ form.frame .wide { grid-column: 1 / -1; }
 <body>
 <div class="page">
   <header>
-    <h1 id="site">Drone Security Analyst</h1>
+    <div class="name"><h1>Drone Security Analyst</h1><p class="note" id="site"></p></div>
     <label class="check" id="ai-box" hidden><input type="checkbox" id="ai"> Read frames with Gemini</label>
     <select id="scenario" aria-label="Patrol to watch"></select>
     <button class="main" id="start">Start patrol</button>
@@ -115,6 +116,7 @@ form.frame .wide { grid-column: 1 / -1; }
     <button id="skip" disabled>Skip to end</button>
   </header>
 
+  <h2 class="summary-title">Video summary</h2>
   <p class="summary" id="summary" aria-live="polite"></p>
   <p class="note" id="summary-note"></p>
   <p class="error" id="error" role="alert" hidden></p>
@@ -244,22 +246,25 @@ async function play(r) {
 }
 async function advance(r) {
   while (!r.done && !r.paused && !r.stopped) {
-    const { result, done } = await api(`runs/${r.id}/step`, null, "POST");
+    const { results, result, done } = await api(`runs/${r.id}/${r.fast ? "skip" : "step"}`, null, "POST");
     if (r.stopped) return;
-    if (result) receive(r, result);
     r.done = done;
+    receive(r, results ?? (result ? [result] : []));
     if (!done && !r.fast) await new Promise(next => { r.wake = next; setTimeout(next, SPEED); });
   }
 }
-function receive(r, { frame, alerts }) {
-  r.frames.push(frame);
-  r.alerts.push(...alerts);
+function receive(r, results) {
+  for (const { frame, alerts } of results) {
+    r.frames.push(frame);
+    r.alerts.push(...alerts);
+    r.current = frame.frame_id;
+  }
   r.total = Math.max(r.total, r.frames.length);
-  r.current = frame.frame_id;
   render();
 }
 async function summarise(r) {
-  $("summary-note").textContent = "Writing the summary…";
+  $("summary").textContent = "Writing the summary…";
+  $("summary-note").textContent = "";
   const s = await api(`runs/${r.id}/summary`, null, "POST");
   if (r !== run) return;
   $("summary").textContent = s.text;
@@ -272,7 +277,11 @@ function select(id) { run.current = id; renderFrame(); }
 function render() { renderFrame(); renderAlerts(); renderPanel(); renderControls(); }
 
 function renderControls() {
-  $("pause").disabled = $("skip").disabled = run.done;
+  $("pause").disabled = run.done;
+  $("skip").disabled = run.done || run.fast;
+  $("skip").textContent = run.fast && !run.done ? "Skipping…" : "Skip to end";
+  if (!run.done) $("summary-note").textContent = `Watched ${run.frames.length} of ${run.total} frames. `
+    + "The summary appears when the patrol ends.";
   $("pause").textContent = run.paused ? "Resume" : "Pause";
   $("start").textContent = "Restart patrol";
   $("send").disabled = !run.done;
@@ -379,7 +388,7 @@ const sendFrame = guard(async form => {
   const r = run, v = Object.fromEntries(new FormData(form));
   $("send").disabled = true;
   try {
-    receive(r, await api(`runs/${r.id}/frames`, { ...v, altitude_m: Number(v.altitude_m), battery_pct: Number(v.battery_pct) }));
+    receive(r, [await api(`runs/${r.id}/frames`, { ...v, altitude_m: Number(v.altitude_m), battery_pct: Number(v.battery_pct) })]);
     form.elements.description.value = "";
     await summarise(r);
   } finally { renderControls(); }
@@ -412,8 +421,7 @@ const QUESTIONS = ["What objects were in the video?", "How many times did the bl
 
 (guard(async () => {
   config = await api("config");
-  document.title = `${config.site.name}: Drone Security Analyst`;
-  $("site").textContent = `${config.site.name} drone security`;
+  $("site").textContent = `Watching ${config.site.name}, a simulated site`;
   $("ai-box").hidden = !config.ai;
   $("ai-box").style.display = config.ai ? "" : "none";
   $("scenario").append(...config.scenarios.map(s => el("option", { value: s.id }, s.title)),
@@ -432,6 +440,7 @@ const QUESTIONS = ["What objects were in the video?", "How many times did the bl
   $("skip").onclick = guard(async () => {
     const wasPaused = run.paused;
     run.fast = true; run.paused = false; run.wake?.();
+    renderControls();
     if (wasPaused) await play(run);
   });
   for (const name of ["frames", "log", "seen"]) $(`tab-${name}`).onclick = () => {
